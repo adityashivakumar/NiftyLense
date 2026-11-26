@@ -1,0 +1,51 @@
+body{font-size:16px}
+.nav-link{font-size:14px}
+.side-label,.watch-ticker,.watch-change,.connection,.side-foot{font-size:11px}
+.watch-name,.watch-value{font-size:13px}
+.crumb,.market-clock,.live-pill,.date-label,.date-note,.eyebrow,.summary-label,.ticker-chip,
+.summary-change,.summary-stats div span,.summary-stats div strong,.summary-footer,
+.chart-meta,.chart-axis,.range-tabs button,.data-badge,.wire-badge{font-size:11px}
+.intro-copy{font-size:15px}
+.intro-date strong{font-size:14px}
+.card-heading h2,.intelligence-heading h2,.scenario-heading h2,.options-heading h2{font-size:19px}
+.analysis-copy,.forecast-copy,.analysis-disclaimer,.model-disclaimer,.options-provider-note,
+.forecast-interval-note,.news-title,.news-empty,.news-placeholder,.syllabus-intro,
+.syllabus-module p,.syllabus-module>small,.syllabus-lab>b,.syllabus-outcome>b,
+.syllabus-outcome span{font-size:12px}
+.scenario-label,.scenario-row>strong,.level-grid b,.chain-unavailable b{font-size:12px}
+.level-grid span,.chain-metrics span,.chain-metrics b,.chain-unavailable small,
+.strike-heading,.strike-heading span:last-child,.strike-table th,.strike-table td,
+.reference-level b,.reference-level span,.reference-empty,.range-sub,
+.flow-proxy-card>b,.flow-proxy-card>span,.flow-proxy-card>small{font-size:11px}
+.driver-item>span,.driver-item>b,.driver-item>small,.reference-levels h3,.range-context h3{font-size:11px}
+.live-chain-table{font-size:11px}
+.live-chain-table th{font-size:10px}
+.live-chain-table td{font-size:11px}
+.syllabus-card>summary b{font-size:17px}
+.syllabus-card>summary>span:last-child,.syllabus-module>div>b,.syllabus-module>div>span,
+.syllabus-module i,.syllabus-lab i,.syllabus-lab>span,.syllabus-lab small,
+.syllabus-outcome small{font-size:11px}
+.timeseries-controls{flex-wrap:wrap}
+.timeseries-controls label{flex:1;min-width:145px;font-size:11px}
+.timeseries-controls select{font-size:13px}
+.timeseries-controls button,.dashboard-tab,.secondary-button{font-size:12px}
+.timeseries-status,.timeseries-guidance,.timeseries-forecast,.timeseries-tests>div{font-size:12px}
+.timeseries-tests b{font-size:14px}
+.timeseries-tests small,.timeseries-section-heading span,.timeseries-table th,
+.timeseries-table td,.timeseries-legend{font-size:12px}
+.timeseries-plots h3,.timeseries-section-heading h3{font-size:12px}
+.timeseries-plot{height:185px;font-size:12px}
+.ts-model-card h4{font-size:13px}
+.ts-model-card p,.ts-params span{font-size:11px}
+.footer{font-size:10px}
+.toast{font-size:13px}
+small{font-size:12px}
+@media(max-width:680px){
+  .timeseries-controls{align-items:stretch}
+  .timeseries-controls label{min-width:100%;font-size:12px}
+  .timeseries-tests>div{font-size:12px}
+  .timeseries-plots h3{font-size:11px}
+  .timeseries-plot{height:165px}
+  .timeseries-table th,.timeseries-table td{font-size:12px}
+  .news-title,.news-empty,.news-placeholder,.analysis-copy,.analysis-disclaimer{font-size:12px}
+}

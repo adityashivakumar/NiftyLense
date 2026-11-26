@@ -1,0 +1,22 @@
+.options-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.options-controls label{display:grid;gap:5px;color:#97959a;font:8px var(--mono);letter-spacing:.06em}
+.options-controls select{width:100%;min-width:0;height:34px;border:1px solid #e8e7e1;border-radius:6px;background:#fff;color:#514e56;padding:0 8px;font:9px var(--sans)}
+.options-provider-note,.forecast-interval-note{margin:8px 0;color:#969499;font-size:8px;line-height:1.55}
+.live-chain-wrap{max-width:100%;overflow:auto;margin-top:8px;border:1px solid #efeee9;border-radius:6px}
+.live-chain-table{width:100%;min-width:1080px;border-collapse:collapse;font:8px var(--mono);text-align:right}
+.live-chain-table th{position:sticky;top:0;background:#f8f7f3;color:#969499;font-size:7px;font-weight:400;letter-spacing:.04em}
+.live-chain-table th,.live-chain-table td{padding:7px 6px;border-bottom:1px solid #f0efec;white-space:nowrap}
+.live-chain-table tbody tr:last-child td{border-bottom:0}
+.live-chain-table td:first-child,.live-chain-table th:first-child{text-align:left}
+.live-chain-table .call-kind{color:#64876c}
+.live-chain-table .put-kind{color:#b87968}
+.contract-payoff-button{border:1px solid #e8e4ed;border-radius:4px;background:#f7f5f9;color:#766784;padding:4px 6px;font:7px var(--mono);cursor:pointer}
+.contract-payoff-button:hover{border-color:#cfc4db;background:#f0ecf4}
+.contract-payoff-button:focus-visible{outline:2px solid #8e7da6;outline-offset:2px}
+.forecast-live>div:first-child small{display:block;margin-top:5px;color:#99979c;font:8px var(--mono)}
+.forecast-interval-note{margin-top:5px}
+.payoff-quote-context{margin:5px 0;color:#9b8baa;font:7px var(--mono);line-height:1.5}
+.flow-proxy-card{display:grid;gap:5px;margin-top:10px;padding:11px 12px;border:1px solid #eeede9;border-radius:7px;background:#fcfbf9}
+.flow-proxy-card>b{color:#8f819b;font:8px var(--mono);letter-spacing:.06em}
+.flow-proxy-card>span,.flow-proxy-card>small{color:#89878d;font-size:8px;line-height:1.5}
+@media(max-width:680px){.options-controls{grid-template-columns:1fr}.live-chain-table{min-width:1080px}.options-provider-note{font-size:7px}}

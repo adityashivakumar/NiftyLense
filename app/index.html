@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <meta name="description" content="A live-data, research-first Indian stock market forecasting dashboard.">
+  <title>Nifty Lens — Market Forecasting Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/market-features.css">
+  <link rel="stylesheet" href="/addendum.css">
+  <link rel="stylesheet" href="/readability.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Nifty Lens home"><span class="brand-mark">N</span><span>NIFTY<span class="brand-light">LENS</span></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Dashboard sections">
+        <a class="nav-link active" href="#overview"><span class="nav-icon">◫</span> Overview <span class="nav-dot"></span></a>
+        <a class="nav-link" href="#intelligence"><span class="nav-icon">⌁</span> Technical context</a>
+        <a class="nav-link" href="#forecast"><span class="nav-icon">⌁</span> Forecast lab</a>
+        <a class="nav-link" href="#scenarios"><span class="nav-icon">⌁</span> Scenarios &amp; options</a>
+        <a class="nav-link" href="#headlines"><span class="nav-icon">≋</span> Market pulse</a>
+        <a class="nav-link" href="/arima"><span class="nav-icon">∿</span> ARIMA Lab</a>
+      </nav>
+      <div class="side-label watch-label">WATCHLIST <button id="refreshButton" class="refresh-icon" aria-label="Refresh market data" title="Refresh data">↻</button></div>
+      <div class="watchlist">
+        <button class="watch-card selected" data-symbol="^NSEI"><span class="watch-name">NIFTY 50</span><span class="watch-ticker">NSE · INDEX</span><span class="watch-value" id="watchNifty">—</span><span class="watch-change" id="watchNiftyChange">Loading market</span></button>
+        <button class="watch-card" data-symbol="^NSEBANK"><span class="watch-name">BANK NIFTY</span><span class="watch-ticker">NSE · INDEX</span><span class="watch-value" id="watchBank">—</span><span class="watch-change" id="watchBankChange">Select to view</span></button>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="connection"><span class="pulse-dot"></span><span id="connectionText">Connecting to market</span></div>
+        <div class="side-foot">A RESEARCH PROJECT<br>NOT FINANCIAL ADVICE</div>
+      </div>
+    </aside>
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <div class="crumb"><span>WORKSPACE</span><b>/</b><strong>MARKET OVERVIEW</strong></div>
+        <div class="top-right"><span class="market-clock" id="marketClock">--:-- IST</span><span class="live-pill"><i></i><span id="liveBadge">LATEST DAILY</span></span><span class="avatar">AL</span></div>
+      </header>
+      <section class="page-intro">
+        <div><p class="eyebrow"><span class="eyebrow-line"></span> INDIAN EQUITY · DAILY VIEW</p><h1>Read the market.<br><em>Test the signal.</em></h1><p class="intro-copy">A forecasting lab for India’s benchmark indices.<br>Grounded in market data, honest about uncertainty.</p></div>
+        <div class="intro-date"><span class="date-label">MARKET SESSION</span><strong id="sessionDate">Fetching latest session</strong><span class="date-note">All times shown in IST</span></div>
+      </section>
+      <nav class="dashboard-tabs" aria-label="Market dashboard views" role="tablist">
+        <button class="dashboard-tab active" type="button" role="tab" aria-selected="true" data-dashboard-tab="live">Live</button>
+        <button class="dashboard-tab" type="button" role="tab" aria-selected="false" data-dashboard-tab="chain">Chain</button>
+        <button class="dashboard-tab" type="button" role="tab" aria-selected="false" data-dashboard-tab="levels">S/R</button>
+        <button class="dashboard-tab" type="button" role="tab" aria-selected="false" data-dashboard-tab="signal">Signal</button>
+        <button class="dashboard-tab" type="button" role="tab" aria-selected="false" data-dashboard-tab="paper">Paper portfolio</button>
+        <button class="dashboard-tab" type="button" role="tab" aria-selected="false" data-dashboard-tab="models">Model comparison</button>
+        <button class="dashboard-tab" type="button" role="tab" aria-selected="false" data-dashboard-tab="arima">ARIMA lab</button>
+      </nav>
+      <section class="market-summary" data-dashboard-panel="live" aria-label="Selected index summary">
+        <div class="summary-label"><span class="summary-dot"></span><span id="selectedName">NIFTY 50</span><span class="ticker-chip" id="selectedTicker">^NSEI</span></div>
+        <div class="summary-main"><strong id="currentPrice">—</strong><span class="summary-change neutral" id="currentChange">Waiting for live data</span></div>
+        <div class="summary-stats">
+          <div><span>OPEN</span><strong id="openValue">—</strong></div><div><span>DAY HIGH</span><strong id="highValue">—</strong></div><div><span>DAY LOW</span><strong id="lowValue">—</strong></div><div><span>VOLUME</span><strong id="volumeValue">—</strong></div>
+        </div>
+        <div class="summary-footer"><span id="providerStatus">SOURCE · YAHOO FINANCE</span><span id="updatedAt">Awaiting first response</span></div>
+      </section>
+      <section class="chart-card" data-dashboard-panel="live" aria-label="Index price chart">
+        <div class="card-heading"><div><p class="eyebrow">PRICE ACTION</p><h2>Market trajectory</h2></div><div class="range-tabs" role="group" aria-label="Chart range"><button data-period="1mo">1M</button><button data-period="3mo">3M</button><button class="active" data-period="6mo">6M</button><button data-period="1y">1Y</button><button data-period="5y">5Y</button></div></div>
+        <div class="chart-meta"><span><i class="legend-line"></i> DAILY CLOSE</span><span id="chartChange" class="chart-change">—</span></div>
+        <div class="chart-wrap"><svg id="priceChart" role="img" aria-label="Daily closing prices chart" viewBox="0 0 1000 300" preserveAspectRatio="none"><text x="50%" y="50%" text-anchor="middle" class="chart-empty">Loading verified market data…</text></svg><div class="chart-tooltip" id="chartTooltip"></div></div>
+        <div class="chart-axis" id="chartAxis"><span>—</span><span>—</span><span>—</span><span>—</span><span>—</span></div>
+      </section>
+      <section class="intelligence-card" id="intelligence" data-dashboard-panel="levels" aria-label="Technical market context">
+        <div class="card-heading intelligence-heading"><div><p class="eyebrow">MARKET CONTEXT <span class="step-tag">OBSERVED, NOT CAUSAL</span></p><h2>What the price data is showing.</h2></div><span class="data-badge" id="technicalAsOf">Awaiting data</span></div>
+        <p class="analysis-copy" id="technicalNote">Indicators and levels are derived from daily OHLCV history, not intraday quotes or a causal attribution model.</p>
+        <div class="driver-list" id="driverList"><div class="news-placeholder"><span class="loader-dot"></span>Calculating technical context…</div></div>
+        <div class="intelligence-bottom">
+          <div class="reference-levels"><h3>CONFIRMED SWING REFERENCES</h3><div class="reference-columns"><div><span class="support-label">SUPPORT ZONES</span><div id="supportLevels">—</div></div><div><span class="resistance-label">RESISTANCE ZONES</span><div id="resistanceLevels">—</div></div></div><p id="levelMethod">Levels require confirmed historical swing points.</p></div>
+          <div class="range-context"><h3>HISTORICAL DAILY RANGE</h3><div id="historicalRange">—</div><div class="range-sub" id="anomalyStatus">Recent-move anomaly status unavailable</div><p>Trailing return quantiles are a descriptive envelope, not a calibrated forecast interval.</p></div>
+        </div>
+        <div class="flow-proxy-card" id="flowProxy"><b>SUPPLY / DEMAND · NOT OBSERVED</b><span>Checking whether usable volume was supplied. OHLCV cannot reveal actual order-book or participant flows.</span></div>
+        <div class="anomaly-panel"><b>PAST-ONLY ANOMALY ALERTS</b><div id="alertList">Checking recent return and volume deviations…</div></div>
+      </section>
+      <section class="analysis-grid" aria-label="Scenario and options analysis">
+        <article class="scenario-card" id="scenarios" data-dashboard-panel="live">
+          <div class="card-heading scenario-heading">
+            <div><p class="eyebrow">SCENARIO DESK <span class="step-tag">HISTORICAL FREQUENCIES</span></p><h2>More than one way the market can move.</h2></div>
+            <span class="data-badge" id="analysisFreshness">Calculating</span>
+          </div>
+          <p class="analysis-copy" id="scenarioMethod">Loading price history and empirical scenario ranges…</p>
+          <div class="scenario-list" id="scenarioList"><div class="news-placeholder"><span class="loader-dot"></span>Calculating historical frequencies…</div></div>
+          <div class="vol-regime" id="volatilityRegime">Volatility regime unavailable</div>
+          <div class="level-grid" id="levelGrid">
+            <div><span>SPOT REFERENCE</span><b>—</b></div><div><span>EXPECTED MOVE · 1σ</span><b>—</b></div>
+            <div><span>UPSIDE TARGET REF.</span><b>—</b></div><div><span>DOWNSIDE TARGET REF.</span><b>—</b></div>
+            <div><span>BULLISH STOP / INVALIDATION REF.</span><b>—</b></div><div><span>BEARISH STOP / INVALIDATION REF.</span><b>—</b></div>
+          </div>
+          <p class="analysis-disclaimer" id="scenarioCaveat">These are historical frequencies and volatility-based target/stop reference levels, not calibrated odds, stop orders, or trading advice.</p>
+        </article>
+        <article class="options-card" id="options" data-dashboard-panel="chain">
+          <div class="card-heading options-heading">
+          <div><p class="eyebrow">YAHOO OPTIONS EXPLORER</p><h2>Listed contracts, when available.</h2></div>
+            <span class="wire-badge">SOURCE STATUS</span>
+          </div>
+          <div class="options-controls">
+          <label>UNDERLYING<select id="optionsSymbol"><option value="^NSEI">NIFTY 50 · NSE</option><option value="^NSEBANK">BANK NIFTY · NSE</option><option value="AAPL">AAPL · US EQUITY</option><option value="MSFT">MSFT · US EQUITY</option><option value="SPY">SPY · US ETF</option></select></label>
+          <label>YAHOO EXPIRY<select id="optionsExpiry"><option value="">Loading expiries…</option></select></label>
+          <label>SAVED SNAPSHOT<select id="optionSnapshot"><option value="">No replay selected</option></select></label>
+          <button class="secondary-button" id="refreshOptions" type="button">Refresh provider chain</button>
+          <button class="secondary-button" id="replayOptions" type="button" disabled>Replay saved snapshot</button>
+          </div>
+          <p class="options-provider-note">Yahoo/yfinance returned real chains for AAPL, MSFT and SPY in the provider check. NSE index and RELIANCE.NS chains returned no expiries. Availability is ticker- and time-dependent; this dashboard does not imply NSE option support.</p>
+          <div class="chain-unavailable" id="chainStatus"><span class="chain-icon">—</span><span><b>Live NSE option chain unavailable</b><small>Checking provider availability…</small></span></div>
+          <div class="chain-metrics" id="chainMetrics">
+          <div><span>PCR · OI</span><b>Unavailable</b></div><div><span>MAX PAIN</span><b>Unavailable</b></div><div><span>MEAN IV</span><b>Unavailable</b></div><div><span>ATM STRIKE</span><b>Unavailable</b></div><div><span>TOP CALL OI</span><b>Unavailable</b></div><div><span>TOP PUT OI</span><b>Unavailable</b></div><div><span>TOTAL OI</span><b>Unavailable</b></div><div><span>TOTAL VOLUME</span><b>Unavailable</b></div><div><span>OI / VOL CHANGE</span><b>Unavailable</b></div>
+          </div>
+          <div class="live-chain-wrap"><table class="live-chain-table"><thead><tr><th>TYPE</th><th>CONTRACT</th><th>STRIKE</th><th>BID</th><th>ASK</th><th>LAST</th><th>IV</th><th>OI</th><th>VOL</th><th>LAST TRADE · UTC</th><th>Δ</th><th>Γ</th><th>Θ/DAY</th><th>VEGA/1%</th><th>PAYOFF</th></tr></thead><tbody id="liveChainRows"><tr><td colspan="15">No verified contracts loaded.</td></tr></tbody></table></div>
+          <div class="strike-selection"><h3>REAL-CONTRACT STRIKE FILTER · PAPER ANALYSIS</h3><div class="strike-selection-controls"><label>DIRECTION<select id="candidateDirection"><option value="up">Up</option><option value="down">Down</option></select></label><label>PREMIUM RISK BUDGET<input id="candidateBudget" type="number" min="0.01" step="any" value="1000"></label><label>ABSOLUTE DELTA<select id="candidateDelta"><option value="0.3">0.30</option><option value="0.4" selected>0.40</option><option value="0.5">0.50</option><option value="0.6">0.60</option></select></label><button id="analyzeStrikes" class="secondary-button" type="button" disabled>Filter real contracts</button></div><div id="strikeCandidate" aria-live="polite">A candidate appears only when the selected ticker returns real IV, valid derived delta and a premium within budget.</div><p>Delta is Black–Scholes-derived from provider IV and spot. Expected-move references use the chain's OI-weighted IV. No recommendation or order is created.</p></div>
+          <p class="analysis-disclaimer" id="greeksMethod">Greeks appear only when Yahoo supplies implied volatility. They are derived European Black–Scholes approximations, not provider Greeks or executable prices.</p>
+          <div class="strike-heading"><span>INDEX-ONLY ILLUSTRATIVE STRIKES</span><span id="strikeAssumption">—</span></div>
+          <div class="strike-table-wrap"><table class="strike-table"><thead><tr><th>PUT</th><th>STRIKE</th><th>CALL</th></tr></thead><tbody id="strikeRows"><tr><td colspan="3">Waiting for spot data…</td></tr></tbody></table></div>
+          <p class="analysis-disclaimer">This ladder belongs to the selected Nifty/Bank Nifty dashboard, not the stock above. Strike spacing is arithmetic only, not a contract listing. Premium, OI, IV, expiry, PCR and max pain are never inferred.</p>
+          <details class="payoff-panel" id="payoffPanel">
+            <summary>Explore hypothetical index expiration payoff <span>USER-ENTERED ASSUMPTIONS · INDEX POINTS</span></summary>
+            <form id="payoffForm">
+              <div class="payoff-form-row"><label>Spot reference<input id="payoffSpot" type="number" min="0.01" step="any" required></label><label>Structure<select id="payoffStructure"><option value="long_call">Long call</option><option value="long_put">Long put</option><option value="bull_call_spread">Bull call spread</option><option value="bear_put_spread">Bear put spread</option></select></label></div>
+              <div class="payoff-leg-grid" id="payoffLegs"></div>
+              <button class="primary-button payoff-button" type="submit">Calculate payoff <span>↗</span></button>
+            </form>
+            <div class="payoff-result" id="payoffResult" aria-live="polite">Enter hypothetical premiums to calculate intrinsic-value payoff at expiry. No option quote is used.</div>
+            <p class="payoff-quote-context" id="payoffQuoteContext" aria-live="polite"></p>
+            <p class="analysis-disclaimer">Simulation only: assumes intrinsic value at expiry with no time value; no expiry date, lot size, fees, taxes, slippage, margin, or early exercise. Displayed outcomes are limited to the chart range; not a recommendation.</p>
+          </details>
+        </article>
+      </section>
+      <section class="bottom-grid">
+        <article class="forecast-card" id="forecast" data-dashboard-panel="models">
+          <div class="card-heading forecast-heading"><div><p class="eyebrow">MODEL ROOM <span class="step-tag">01 / 03</span></p><h2>Next session, not a promise.</h2></div><button id="runForecast" class="primary-button">Run forecast <span>↗</span></button></div>
+          <p class="forecast-copy">A small ridge model learns from lagged daily returns. Compare it with the no-change baseline on the same chronological holdout.</p>
+          <div class="forecast-result" id="forecastResult"><div class="forecast-empty"><span class="forecast-spark">↗</span><span>Run the model to see a data-backed estimate.</span></div></div>
+          <div class="metrics-row" id="metricsRow"><div><span>HOLDOUT MAE</span><b>—</b></div><div><span>HOLDOUT RMSE</span><b>—</b></div><div><span>BASELINE MAE</span><b>—</b></div><div><span>DIRECTIONAL HIT</span><b>—</b></div></div>
+          <p class="model-disclaimer">Illustrative statistical output only. No trading signal. Past performance does not predict future returns.</p>
+        </article>
+        <article class="pulse-card" id="headlines" data-dashboard-panel="live">
+          <div class="card-heading pulse-heading"><div><p class="eyebrow">THE NEWS WIRE</p><h2>Market pulse</h2></div><span class="wire-badge" id="newsProvider">NEWS FEED</span></div>
+          <div class="news-list" id="newsList"><div class="news-placeholder"><span class="loader-dot"></span>Checking recent business headlines…</div></div>
+          <div class="pulse-footer"><span id="newsStatus">Headlines mapped to next trading session</span><button id="refreshNews" aria-label="Refresh headlines">↻</button></div>
+        </article>
+      </section>
+      <section class="addendum-card levels-dashboard" data-dashboard-panel="levels">
+        <div class="card-heading"><div><p class="eyebrow">LEVEL MAP · PRICE-DERIVED</p><h2>Ranked support &amp; resistance</h2></div><span class="data-badge" id="levelsAsOf">Awaiting data</span></div>
+        <p class="analysis-copy" id="levelsMethod">Previous-session pivots, confirmed swings and close-density clusters. Option OI levels appear only with a real current chain.</p>
+        <div class="ranked-levels" id="rankedLevels"><div class="news-placeholder">Loading levels from daily OHLC history…</div></div>
+      </section>
+      <section class="addendum-card signal-dashboard" data-dashboard-panel="signal">
+        <div class="card-heading"><div><p class="eyebrow">EXPLAINABLE · PAPER ONLY</p><h2>Signal &amp; market scenarios</h2></div><button id="refreshSignal" class="secondary-button" type="button">Refresh signal</button></div>
+        <div class="signal-summary" id="signalSummary"><span>Waiting for real market inputs…</span></div>
+        <div class="signal-reasons" id="signalReasons"></div>
+        <div class="signal-context" id="signalContext"></div>
+        <div class="signal-news"><b>NEWS CONTEXT · NOT A MODEL CAUSE</b><div id="signalNews">Headlines are source-linked context and are not scored as causal drivers.</div></div>
+      </section>
+      <section class="addendum-card paper-dashboard" data-dashboard-panel="paper">
+        <div class="card-heading"><div><p class="eyebrow">LOCAL SQLITE · VIRTUAL CAPITAL</p><h2>Paper portfolio</h2></div><span class="data-badge" id="paperMode">NO BROKER CONNECTED</span></div>
+        <p class="analysis-copy">Virtual long/short positions only. Entry/exit use the latest eligible provider bar (possibly delayed 5-minute data or a daily close), never an executable price. Position sizing is constrained by virtual capital and stated stop risk.</p>
+        <form class="paper-form" id="paperForm">
+          <label>INDEX<select id="paperSymbol"><option value="^NSEI">Nifty 50</option><option value="^NSEBANK">Bank Nifty</option></select></label>
+          <label>BIAS<select id="paperSide"><option value="long">Long</option><option value="short">Short</option></select></label>
+          <label>STOP REFERENCE<input id="paperStop" type="number" step="any" min="0.01" required></label>
+          <label>TARGET REFERENCE<input id="paperTarget" type="number" step="any" min="0.01" required></label>
+          <label>RISK FRACTION<input id="paperRisk" type="number" step="0.001" min="0.001" max="0.02" value="0.01" required></label>
+          <label class="paper-reason">JOURNAL REASON<input id="paperReason" type="text" minlength="8" maxlength="1000" required placeholder="Record the evidence and assumptions"></label>
+          <button class="primary-button" type="submit">Open paper position</button>
+        </form>
+        <div class="paper-metrics" id="paperMetrics"><span>Loading virtual account…</span></div>
+        <div class="paper-positions" id="paperPositions"></div>
+      </section>
+      <section class="addendum-card backtest-dashboard" data-dashboard-panel="models">
+        <div class="card-heading"><div><p class="eyebrow">CHRONOLOGICAL · PRICE-ONLY</p><h2>Walk-forward model comparison</h2></div><button id="runBacktest" class="secondary-button" type="button">Run backtest</button></div>
+        <p class="analysis-copy">A daily close-only SMA/momentum rule is set at session t and applied to t+1, with a fixed turnover-cost assumption. Historical performance is not a forecast.</p>
+        <div class="backtest-metrics" id="backtestMetrics">Run the model to view out-of-sample metrics.</div>
+        <div class="equity-chart" id="equityChart" aria-label="Backtest equity chart"></div>
+      </section>
+      <section class="addendum-card timeseries-dashboard" data-dashboard-panel="arima">
+        <div class="card-heading">
+          <div><p class="eyebrow">CLASSICAL TIME SERIES · TRAIN / HOLDOUT</p><h2>Stationarity, identification &amp; ARIMA</h2></div>
+          <div class="timeseries-controls">
+            <label>SYMBOL<select id="timeSeriesSymbol">
+              <option value="^NSEI">Nifty 50</option><option value="^NSEBANK">Bank Nifty</option>
+              <option value="ITC">ITC</option><option value="LT">L&amp;T</option><option value="SBIN">SBI</option>
+              <option value="HDFCBANK">HDFC Bank</option><option value="ICICIBANK">ICICI Bank</option><option value="INFY">Infosys</option>
+              <option value="BANKNIFTY">Bank Nifty · CSV</option><option value="RELIANCE">Reliance</option><option value="TCS">TCS</option><option value="NIFTY50">Nifty 50 · CSV</option>
+            </select></label>
+            <label>HISTORY<select id="timeSeriesPeriod"><option value="1y">1 year</option><option value="2y">2 years</option><option value="5y" selected>5 years</option></select></label>
+            <button id="runTimeSeries" class="secondary-button" type="button">Refresh Yahoo &amp; run</button>
+          </div>
+        </div>
+        <p class="analysis-copy">Select one of the ten supplied CSV datasets or an index. The app attempts the Yahoo daily feed first, then labels and uses the supplied local CSV if Yahoo is unavailable. It runs ADF/KPSS, differencing guidance, ACF/PACF identification, AR/MA/ARMA/ARIMA and a five-session seasonal candidate where sample size allows. Model selection and parameters use only the training partition; forecasts are scored on a later fixed-origin holdout.</p>
+        <div class="timeseries-status" id="timeSeriesStatus" aria-live="polite">Waiting for analysis. Cached Yahoo daily closes are used; freshness is shown with results.</div>
+        <div class="timeseries-tests" id="timeSeriesStationarity"><div>Run analysis to see ADF and KPSS tests.</div></div>
+        <div class="timeseries-guidance" id="timeSeriesGuidance"></div>
+        <div class="timeseries-plots">
+          <article><h3>ACF · TRAINING TRANSFORM</h3><div id="timeSeriesAcf" class="timeseries-plot">Awaiting analysis</div></article>
+          <article><h3>PACF · TRAINING TRANSFORM</h3><div id="timeSeriesPacf" class="timeseries-plot">Awaiting analysis</div></article>
+          <article><h3>HOLDOUT FORECAST · PRICE UNITS</h3><div id="timeSeriesHoldout" class="timeseries-plot">Awaiting analysis</div><small class="timeseries-legend">Actual · green &nbsp; Selected · purple &nbsp; Naive · dashed</small></article>
+          <article><h3>SELECTED MODEL · TRAIN RESIDUALS</h3><div id="timeSeriesResiduals" class="timeseries-plot">Awaiting analysis</div><small class="timeseries-legend">Model-scale residuals · dashed line is zero</small></article>
+        </div>
+        <div class="timeseries-section-heading"><h3>MODEL ESTIMATES &amp; OUT-OF-SAMPLE COMPARISON</h3><span id="timeSeriesSplit">Chronological split details appear here.</span></div>
+        <div class="timeseries-table-wrap"><table class="timeseries-table">
+          <thead><tr><th>MODEL</th><th>ORDER</th><th>STATUS</th><th>HOLDOUT MAE</th><th>HOLDOUT RMSE</th><th>AIC</th><th>BIC</th><th>LJUNG-BOX p</th></tr></thead>
+          <tbody id="timeSeriesModels"><tr><td colspan="8">No models fitted yet.</td></tr></tbody>
+        </table></div>
+        <div class="timeseries-details" id="timeSeriesDetails"></div>
+        <div class="timeseries-forecast" id="timeSeriesForecast">Next-session estimate appears after a successful model fit.</div>
+        <p class="analysis-disclaimer">Educational time-series analysis, not investment advice. ADF/KPSS have limited power on short or regime-changing financial data. Information criteria are comparable only among models fitted to the same target/sample. SARIMA assumes five observed trading sessions per weekly seasonal cycle; no intraday or unsupported seasonal structure is claimed. Failed fits and small samples are reported explicitly.</p>
+      </section>
+      <details class="syllabus-card" id="coursework" data-dashboard-panel="live">
+        <summary><span><span class="eyebrow">COURSE COVERAGE</span><b>CS3216 syllabus map</b></span><span id="syllabusStatus">Loading course mapping…</span></summary>
+        <p class="syllabus-intro">Coverage is mapped to the attached university syllabus. “Partial” and “optional” mark work that is not fully implemented or benchmarked; notebook presence alone is not evidence of a completed experiment.</p>
+        <div class="syllabus-modules" id="syllabusModules"></div>
+        <div class="syllabus-labs" id="syllabusLabs"></div>
+      </details>
+      <footer class="footer"><span>NIFTY LENS <i>·</i> COURSE PROJECT</span><span>DATA MAY BE DELAYED <i>·</i> NOT FINANCIAL ADVICE</span><a href="/api/health" target="_blank" rel="noreferrer">API STATUS ↗</a></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
